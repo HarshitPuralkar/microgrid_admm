@@ -85,9 +85,12 @@ def main() -> None:
                 args.out / f"admm_history_month{month:02d}.csv", index_label="iteration")
 
     summary = pd.DataFrame(rows)
-    summary.to_csv(args.out / "monthly_summary.csv", index=False, float_format="%.4f")
-    if len(summary) == 12:
-        plots.monthly_costs(summary, str(fig_dir / "monthly_costs.png"))
+    full_year = sorted(args.months) == list(range(1, 13))
+    name = "monthly_summary.csv" if full_year else "monthly_summary_partial.csv"
+    summary.to_csv(args.out / name, index=False, float_format="%.4f")
+    if not full_year:
+        return
+    plots.monthly_costs(summary, str(fig_dir / "monthly_costs.png"))
 
     annual = pd.DataFrame(
         {

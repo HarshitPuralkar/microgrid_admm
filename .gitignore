@@ -12,3 +12,4 @@ venv/
 slprj/
 # Measured site data must never be committed
 data/private/
+results/*_partial.csv

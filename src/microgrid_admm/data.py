@@ -24,7 +24,7 @@ YEAR = 2025
 
 def _solar_elevation(index: pd.DatetimeIndex, lat_deg: float = LATITUDE_DEG) -> np.ndarray:
     """Sine of solar elevation at each hour (local solar time, mid-hour)."""
-    doy = index.dayofyear.to_numpy()
+    doy = index.day_of_year.to_numpy()
     hour = index.hour.to_numpy() + 0.5
     decl = np.deg2rad(23.45) * np.sin(2 * np.pi * (284 + doy) / 365)
     hour_angle = np.deg2rad(15.0 * (hour - 12.0))
@@ -61,7 +61,7 @@ def pv_per_kwp(index: pd.DatetimeIndex, rng: np.random.Generator) -> np.ndarray:
 
 def _academic_load(index: pd.DatetimeIndex, rng: np.random.Generator) -> np.ndarray:
     hour = index.hour.to_numpy()
-    weekday = index.dayofweek.to_numpy() < 5
+    weekday = index.day_of_week.to_numpy() < 5
     month = index.month.to_numpy()
     base = 180.0
     occupancy = np.exp(-0.5 * ((hour - 13.0) / 3.2) ** 2)
@@ -94,7 +94,7 @@ def _depot_base_load(index: pd.DatetimeIndex, rng: np.random.Generator) -> np.nd
 def ev_nightly_energy(index: pd.DatetimeIndex, rng: np.random.Generator) -> np.ndarray:
     """Energy (kWh) the EV fleet needs on each night, one value per day."""
     days = index[::24]
-    weekday = days.dayofweek.to_numpy() < 5
+    weekday = days.day_of_week.to_numpy() < 5
     term = ~np.isin(days.month.to_numpy(), [5, 6])
     buses = np.where(weekday & term, 10, 4)  # e-buses on campus routes
     two_wheelers = np.where(term, 60, 20)
