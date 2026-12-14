@@ -1,0 +1,8 @@
+,no flexibility,uncoordinated,centralised LP,ADMM (distributed)
+total cost (INR),42588550.3,37501491.2,35553451.2,35564480.5
+utility bill (INR),37646505.5,36615614.8,35264738.7,35276315.7
+of which demand charges (INR),6633536.5,5257655.7,3986718.4,3997725.2
+mean monthly peak (kW),1163.8,922.4,699.4,701.4
+genset energy (kWh),40655.7,8925.3,3138.7,3084.6
+unserved load (kWh),397.3,0.0,0.0,0.0
+EV energy not delivered (kWh),0.0,0.0,0.0,0.0
